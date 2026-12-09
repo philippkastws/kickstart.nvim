@@ -1,4 +1,88 @@
-# kickstart.nvim
+# Personal kickstart.nvim configuration
+
+This repository contains the port of `../nvim` onto the current, `vim.pack`-based
+kickstart.nvim template. The old configuration remains untouched.
+
+## Try it alongside the existing configuration
+
+```sh
+NVIM_APPNAME=kickstart-new-hope.nvim nvim
+```
+
+An optional shell alias is:
+
+```sh
+alias nvim-kickstart='NVIM_APPNAME=kickstart-new-hope.nvim nvim'
+```
+
+Plain `nvim` still opens `~/.config/nvim`. Plugins, Mason tools, Treesitter parsers,
+and sessions for this port use separate app-specific data directories.
+
+## Important preserved mappings
+
+| Key | Action |
+| --- | --- |
+| `<leader>f` / `<leader>F` | Find files / include hidden and ignored files |
+| `<leader>g` | Telescope live grep with editable arguments |
+| `<leader>G` | Live grep including hidden files |
+| Visual `<leader>f` / `<leader>g` | Search using the selected text |
+| `<leader>q` | Quit all |
+| `<leader>h` | Command history |
+| `<leader>b` / `<leader>B` | Buffers / current-buffer fuzzy search |
+| `<leader>o` / `<leader>.` | Recent files / resume Telescope |
+| `<leader>e` / `<leader>E` | Toggle NvimTree / open Netrw Explore |
+| `<leader>s` | Write the current file |
+| `<leader>r` | Repeat the last Ex command |
+| `<leader>R` | Ranger (new home, since `r` was already overridden by repeat-command) |
+| `<leader>z` / `<leader>O` | Yazi |
+| `<leader>i` / `<leader>L` | Fugitive Git / LazyGit |
+| `<leader>k…` | Personal LSP actions; `<leader>kf` formats through Conform |
+| `<leader>dq` | Diagnostic location list (Kickstart's former `<leader>q` action) |
+| `<F1>` / `<C-t>` | Floaterm / Toggleterm |
+
+The remaining personal leader mappings are defined in `lua/custom/keymaps.lua`,
+`lua/custom/search.lua`, and `lua/custom/lsp.lua`. AnyJump keeps its own default
+`<leader>j`, `<leader>ab`, and `<leader>al` mappings. Which-key documents the groups.
+
+## Structure
+
+- `init.lua`: kickstart core, Telescope, Mason/LSP, Conform, and Treesitter.
+- `lua/custom/options.lua`: personal editor and keyboard-layout preferences.
+- `lua/custom/completion.lua`: one consolidated nvim-cmp/native-snippet/Copilot setup.
+- `lua/custom/search.lua`: Telescope and selected-text search mappings.
+- `lua/custom/lsp.lua`: buffer-local personal LSP mappings.
+- `lua/custom/plugins/`: explicitly ordered UI, navigation, Git, tool, and Treesitter extras.
+- `lua/custom/keymaps.lua`: remaining personal mappings and conflict cleanup.
+- `lua/custom/commands.lua`: `DiffClipboard` and `ClearRegisters`.
+- `lua/custom/autocmds.lua`: spelling, file reload, undo-break, and command-line behavior.
+- `spell/en.utf-8.add`: personal spelling additions.
+- `nvim-pack-lock.json`: tracked plugin revisions for reproducible installations.
+
+## Deliberate cleanup
+
+- Vim-Plug and its installation autocmds are replaced by native `vim.pack`.
+- Everforest, Airline, and Bufferline replace Tokyonight and mini.statusline.
+- The existing nvim-cmp/Copilot behavior is retained instead of adding Blink as a
+  second completion engine. Native Neovim snippets replace the missing VSnip setup.
+- `nvim-eslint` exclusively owns ESLint; `ts_ls`, `cssls`, `lua_ls`, and StyLua are
+  managed by the kickstart Mason/LSP path.
+- Treesitter uses the current `main` API, automatic parser installation, a 100 KB
+  highlight cutoff, context, and working textobject mappings. The invalid standalone
+  `jsx` parser entry is gone; the JavaScript/TSX parsers handle JSX.
+- Neovim 0.12's global `gr…` defaults are removed so direct `gr` references do not
+  wait for another key. Equivalent actions remain under `gd`, `gi`, `go`, and
+  `<leader>k…`. `<leader>kt` now reliably provides the intended type-definition
+  action; the old malformed diagnostics mapping is replaced by `<leader>dq`.
+- Inactive/dead Startify, Cheat40, CtrlSF, Tabby, legacy JavaScript syntax, and
+  disabled render-markdown configuration was not carried over.
+
+External tools used by the ported mappings include `rg`, `fd`, `fzf`, `tree-sitter`,
+`node`, `ranger`, `yazi`, and `lazygit`. Copilot requires its usual authentication.
+The unused local Air/Ollama plugin was deliberately not retained.
+
+---
+
+# Original kickstart.nvim documentation
 
 ## Introduction
 
