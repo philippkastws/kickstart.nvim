@@ -46,8 +46,8 @@ require('marks').setup {
 }
 vim.api.nvim_set_hl(0, 'MarkSignNumHL', {})
 
--- Keep sessions available through commands, but disabled automatically as before.
-require('auto-session').setup { enabled = false }
+-- Enable automatic session creation, saving, and restoration.
+require('auto-session').setup { enabled = true }
 
 -- nvim-eslint owns the ESLint client; do not also enable lspconfig's eslint server.
 local nvim_eslint = require 'nvim-eslint'
