@@ -225,14 +225,21 @@ Inspect pending plugin updates:
 :lua vim.pack.update(nil, { offline = true })
 ```
 
-Apply plugin updates:
+Fetch and review plugin updates:
 
 ```vim
 :lua vim.pack.update()
 ```
 
-Plugin revisions are tracked in `nvim-pack-lock.json`. Commit lockfile changes
-after reviewing an update.
+If updates are available, `vim.pack` opens a review buffer instead of displaying
+a yes/no prompt. Confirm or cancel from that buffer:
+
+- **`:write`** applies the updates and writes the new revisions to
+  `nvim-pack-lock.json`.
+- **`:quit`** closes the buffer without applying the updates.
+
+If no review buffer appears, the plugins are already up to date. Restart Neovim
+and test the configuration before committing the lockfile changes.
 
 ## Upstream Development
 
