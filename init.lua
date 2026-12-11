@@ -208,10 +208,11 @@ do
       },
     },
     float = { border = 'rounded', source = 'if_many' },
-    underline = { severity = { min = vim.diagnostic.severity.WARN } },
+    -- Match the old configuration: underline diagnostics of every severity.
+    underline = true,
 
     -- Can switch between these as you prefer
-    virtual_text = true, -- Text shows up at the end of the line
+    virtual_text = false, -- Use gl to enable virtual text, as in the old config
     virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
     -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
@@ -372,11 +373,12 @@ do
   local gitsigns = require 'gitsigns'
   gitsigns.setup {
     signs = {
-      add = { text = '+' }, ---@diagnostic disable-line: missing-fields
-      change = { text = '~' }, ---@diagnostic disable-line: missing-fields
-      delete = { text = '_' }, ---@diagnostic disable-line: missing-fields
-      topdelete = { text = '‾' }, ---@diagnostic disable-line: missing-fields
-      changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
+      add = { text = '┃', hl = 'GitSignsAdd' }, ---@diagnostic disable-line: missing-fields
+      change = { text = '┃', hl = 'GitSignsChange' }, ---@diagnostic disable-line: missing-fields
+      delete = { text = '▁', hl = 'GitSignsDelete' }, ---@diagnostic disable-line: missing-fields
+      topdelete = { text = '▔', hl = 'GitSignsTopdelete' }, ---@diagnostic disable-line: missing-fields
+      changedelete = { text = '~', hl = 'GitSignsChangedelete' }, ---@diagnostic disable-line: missing-fields
+      untracked = { text = '┆', hl = 'GitSignsUntracked' }, ---@diagnostic disable-line: missing-fields
     },
     -- Keep navigation and text objects, but leave <leader>h to command history.
     on_attach = function(bufnr)

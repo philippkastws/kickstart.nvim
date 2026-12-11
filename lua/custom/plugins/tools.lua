@@ -16,7 +16,8 @@ require('illuminate').configure {
 }
 
 require('mini.cursorword').setup {}
-require('mini.diff').setup {}
+-- Newer Mini versions default to coloring line numbers. Preserve the old sign column.
+require('mini.diff').setup { view = { style = 'sign' } }
 local animate = require 'mini.animate'
 animate.setup {
   cursor = { enable = false },

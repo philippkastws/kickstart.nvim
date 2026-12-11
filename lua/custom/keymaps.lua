@@ -42,7 +42,8 @@ map('n', '<leader>X', function() require('gitsigns').reset_hunk() end, { desc = 
 map('n', '<leader>L', '<cmd>LazyGit<CR>', { desc = 'LazyGit' })
 map('n', '<leader>C', '<C-w>c', { desc = 'Close Window' })
 map('n', '<leader>s', '<cmd>write<CR>', { desc = 'Write File' })
-map('n', '<leader>n', '<cmd>nohlsearch<CR>', { desc = 'Clear Search Highlight' })
+-- Keep the old `:` mapping: CmdlineLeave then also clears the message area.
+map('n', '<leader>n', ':noh<CR>', { desc = 'Clear Search Highlight and Message' })
 map('n', '<leader>m', '<C-w>o', { desc = 'Only Window' })
 map('x', '<leader>b', "y'>p", { desc = 'Copy Selected Block Below' })
 map('x', '<leader>d', ':DiffClipboard<CR>', { desc = 'Compare Selection with Clipboard' })
@@ -79,7 +80,7 @@ map('n', '<leader>ln', '<cmd>BufferLineCycleNext<CR>', { desc = 'Next Buffer' })
 map('n', '<leader>So', function()
   vim.o.spell = true
   vim.o.spelloptions = 'camel'
-  vim.api.nvim_set_hl(0, 'SpellBad', { undercurl = true, bg = '#552222', ctermbg = 224 })
+  vim.api.nvim_set_hl(0, 'SpellBad', { undercurl = true, bg = '#552222', ctermbg = 224, sp = '#c36969' })
 end, { desc = 'Enable Spelling' })
 map('n', '<leader>Sx', '<cmd>set nospell<CR>', { desc = 'Disable Spelling' })
 map('n', '<leader>Ss', 'z=', { desc = 'Spelling Suggestions' })

@@ -92,9 +92,6 @@ local function apply_highlights()
     TSKeyword = 'Purple',
     TSKeywordFunction = 'Purple',
     TSKeywordReturn = 'Purple',
-    ['@keyword'] = 'Purple',
-    ['@keyword.function'] = 'Purple',
-    ['@keyword.return'] = 'Purple',
     typescriptEndColons = 'Blue',
     ['@lsp.type.function.typescript'] = 'Blue',
     ['@lsp.typemod.function.readonly.typescript'] = 'Blue',
@@ -105,14 +102,30 @@ local function apply_highlights()
     vim.api.nvim_set_hl(0, group, { link = target })
   end
 
+  -- Use Everforest's palette directly so Git signs do not depend on link order.
+  local sign_colors = {
+    GitSignsAdd = '#a7c080',
+    GitSignsUntracked = '#a7c080',
+    GitSignsChange = '#7fbbb3',
+    GitSignsChangedelete = '#7fbbb3',
+    GitSignsDelete = '#c36969',
+    GitSignsTopdelete = '#c36969',
+    MiniDiffSignAdd = '#a7c080',
+    MiniDiffSignChange = '#7fbbb3',
+    MiniDiffSignDelete = '#c36969',
+  }
+  for group, color in pairs(sign_colors) do
+    vim.api.nvim_set_hl(0, group, { fg = color })
+  end
+
   vim.api.nvim_set_hl(0, 'markdownH1', { fg = 'LightBlue', bold = true })
   vim.api.nvim_set_hl(0, '@markup.heading.1.markdown', { fg = 'LightBlue', bold = true })
   vim.api.nvim_set_hl(0, 'DiagnosticUnderlineError', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#f85552' })
   vim.api.nvim_set_hl(0, 'DiagnosticUnderlineWarn', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#ff9e64' })
-  vim.api.nvim_set_hl(0, 'DiagnosticUnderlineInfo', { fg = 'NONE', ctermfg = 'NONE' })
-  vim.api.nvim_set_hl(0, 'DiagnosticUnderlineHint', { fg = 'NONE', ctermfg = 'NONE' })
+  vim.api.nvim_set_hl(0, 'DiagnosticUnderlineInfo', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#7fbbb3' })
+  vim.api.nvim_set_hl(0, 'DiagnosticUnderlineHint', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#d699b6' })
   vim.api.nvim_set_hl(0, 'DiffText', { fg = 'NONE', bg = '#6a818f' })
-  vim.api.nvim_set_hl(0, 'SpellBad', { undercurl = true, bg = '#552222', ctermbg = 224 })
+  vim.api.nvim_set_hl(0, 'SpellBad', { undercurl = true, bg = '#552222', ctermbg = 224, sp = '#c36969' })
   vim.api.nvim_set_hl(0, 'CursorLine', { ctermbg = 11, bg = '#222222' })
   vim.api.nvim_set_hl(0, 'CursorLineNr', { ctermfg = 11, fg = 'Yellow' })
   vim.api.nvim_set_hl(0, 'Visual', { ctermbg = 11, bg = '#5B670F' })
