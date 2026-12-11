@@ -195,10 +195,11 @@ do
     severity_sort = true,
     signs = {
       text = {
-        [vim.diagnostic.severity.ERROR] = '',
-        [vim.diagnostic.severity.WARN] = '',
-        [vim.diagnostic.severity.INFO] = '',
-        [vim.diagnostic.severity.HINT] = '',
+        -- Codepoints avoid losing private-use Nerd Font glyphs while editing.
+        [vim.diagnostic.severity.ERROR] = vim.fn.nr2char(0xF057),
+        [vim.diagnostic.severity.WARN] = vim.fn.nr2char(0xF071),
+        [vim.diagnostic.severity.INFO] = vim.fn.nr2char(0xF05A),
+        [vim.diagnostic.severity.HINT] = vim.fn.nr2char(0xEA61),
       },
       numhl = {
         [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',

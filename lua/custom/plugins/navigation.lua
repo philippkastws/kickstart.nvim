@@ -34,7 +34,7 @@ require('nvim-tree').setup {
   renderer = {
     icons = {
       glyphs = {
-        git = { unstaged = '' },
+        git = { unstaged = vim.fn.nr2char(0xF14B) },
       },
     },
   },
