@@ -1,4 +1,4 @@
-# Personal Neovim Configuration
+# Nvim Mach 2 On Diet
 
 A personal [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) configuration
 for Neovim 0.12+, using native `vim.pack`, Telescope, modern LSP and Treesitter
