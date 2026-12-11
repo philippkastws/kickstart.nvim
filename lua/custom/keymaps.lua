@@ -99,7 +99,11 @@ map('n', '<leader>Wb', '<cmd>Gitsigns toggle_current_line_blame<CR>', { desc = '
 
 -- Conform falls back to LSP formatting and also supports visual ranges.
 map({ 'n', 'x' }, '<leader>kf', function() require('conform').format { async = true } end, { desc = 'Format Buffer or Selection' })
-map('n', 'gl', function() vim.diagnostic.config { virtual_text = true } end, { desc = 'Enable Diagnostic Virtual Text' })
+map('n', 'gl', function()
+  local virtual_text = vim.diagnostic.config().virtual_text
+  local enabled = virtual_text == true or type(virtual_text) == 'table'
+  vim.diagnostic.config { virtual_text = not enabled }
+end, { desc = 'Toggle Diagnostic Virtual Text' })
 
 -- AnyJump: toggle whether VCS ignore files are honored.
 map('n', '<leader>J', function()
