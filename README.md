@@ -203,7 +203,8 @@ Useful custom commands:
 - `:DiffClipboard` compares the buffer with the clipboard.
 - A visual-range `:DiffClipboard` compares only the selected lines.
 - `:ClearRegisters` clears common Vim registers.
-- `:RgHidden` searches hidden and ignored files with Ripgrep and FZF.
+- `:RgHidden` searches the contents of hidden and ignored files with Ripgrep and FZF.
+- `:RgHiddenFiles` finds hidden and ignored files by name or path.
 
 ## Maintenance
 

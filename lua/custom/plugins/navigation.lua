@@ -44,5 +44,23 @@ require('yazi').setup {}
 
 vim.api.nvim_create_user_command('RgHidden', function(opts)
   local command = 'rg --column --line-number --hidden --smart-case --no-heading --no-ignore --color=always ' .. vim.fn.shellescape(opts.args)
-  vim.fn['fzf#vim#grep'](command, 1, opts.bang and 1 or 0)
-end, { bang = true, nargs = '*', desc = 'Search hidden and ignored files with Ripgrep and FZF' })
+  -- Rank matches in the content (the fourth field) instead of the filename.
+  -- The initial query is needed because Ripgrep has already filtered the input;
+  -- without it FZF would only display Ripgrep's traversal order.
+  local fzf_options = { '--nth=4..' }
+  if opts.args ~= '' then table.insert(fzf_options, '--query=' .. vim.fn.shellescape(opts.args)) end
+  vim.fn['fzf#vim#grep'](command, 1, { options = fzf_options }, opts.bang and 1 or 0)
+end, { bang = true, nargs = '*', desc = 'Search contents of hidden and ignored files with Ripgrep and FZF' })
+
+vim.api.nvim_create_user_command(
+  'RgHiddenFiles',
+  function(opts)
+    require('telescope.builtin').find_files {
+      hidden = true,
+      no_ignore = true,
+      default_text = opts.args ~= '' and opts.args or nil,
+      prompt_title = 'RgHiddenFiles',
+    }
+  end,
+  { nargs = '*', desc = 'Find hidden and ignored files by name or path' }
+)
