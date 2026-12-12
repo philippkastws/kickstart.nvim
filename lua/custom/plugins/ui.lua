@@ -125,6 +125,7 @@ local function apply_highlights()
 
   vim.api.nvim_set_hl(0, 'markdownH1', { fg = 'LightBlue', bold = true })
   vim.api.nvim_set_hl(0, '@markup.heading.1.markdown', { fg = 'LightBlue', bold = true })
+  vim.api.nvim_set_hl(0, '@string.special.path.gitignore', { fg = '#88996e' })
   vim.api.nvim_set_hl(0, 'DiagnosticUnderlineError', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#f85552' })
   vim.api.nvim_set_hl(0, 'DiagnosticUnderlineWarn', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#ff9e64' })
   vim.api.nvim_set_hl(0, 'DiagnosticUnderlineInfo', { fg = 'NONE', ctermfg = 'NONE', undercurl = true, cterm = { undercurl = true }, sp = '#7fbbb3' })
