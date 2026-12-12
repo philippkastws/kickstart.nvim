@@ -26,6 +26,7 @@ local fill_fg = '#555555'
 local fill_bg = '#222222'
 local selected_fg = '#222222'
 local selected_bg = '#aaaaaa'
+local indicator_fg = '#5c6a72'
 
 local normal = { fg = fg, bg = bg }
 local visible = { fg = fg, bg = bg }
@@ -40,7 +41,7 @@ local highlights = {
   tab_separator = normal,
   tab_separator_selected = { fg = selected_fg, bg = selected_bg, sp = special },
   indicator_visible = visible,
-  indicator_selected = selected,
+  indicator_selected = { fg = indicator_fg, bg = selected_bg },
   close_button_visible = visible,
   close_button_selected = selected,
   modified = { fg = '#996666', bg = bg },
@@ -71,7 +72,11 @@ bufferline.setup {
     style_preset = bufferline.style_preset.no_italic,
     color_icons = true,
     diagnostics = 'nvim_lsp',
-    separator_style = 'slant',
+    separator_style = '',
+    indicator = {
+      icon = '❯',
+      style = 'icon',
+    },
     custom_filter = function(buf_number)
       local bufname = vim.fn.bufname(buf_number)
       return not (bufname:match '^fugitive://.*%.git//$' or vim.bo[buf_number].buftype == 'quickfix')
@@ -130,6 +135,8 @@ local function apply_highlights()
   vim.api.nvim_set_hl(0, 'CursorLineNr', { ctermfg = 11, fg = 'Yellow' })
   vim.api.nvim_set_hl(0, 'Visual', { ctermbg = 11, bg = '#5B670F' })
   vim.api.nvim_set_hl(0, 'MarkSignNumHL', {})
+  -- Apply directly so a theme ColorScheme event cannot restore the green default.
+  vim.api.nvim_set_hl(0, 'BufferLineIndicatorSelected', { fg = indicator_fg, bg = selected_bg })
 
   for _, group in ipairs { 'Normal', 'NormalNC', 'NormalFloat' } do
     vim.api.nvim_set_hl(0, group, { ctermfg = 223, ctermbg = 235, fg = '#d3c6aa', bg = 'NONE' })
