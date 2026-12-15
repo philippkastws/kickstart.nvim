@@ -38,8 +38,11 @@ local highlights = {
   buffer_selected = selected,
   tab = normal,
   tab_selected = selected,
-  tab_separator = normal,
-  tab_separator_selected = { fg = selected_fg, bg = selected_bg, sp = special },
+  -- Tab separators still occupy a cell on each side of every tab, but fg matched
+  -- to bg hides the bar glyphs, so tabs read as blocks separated by a coloured
+  -- strip in the fill colour instead of vertical lines.
+  tab_separator = { fg = fill_bg, bg = fill_bg },
+  tab_separator_selected = { fg = fill_bg, bg = fill_bg },
   indicator_visible = visible,
   indicator_selected = { fg = indicator_fg, bg = selected_bg },
   close_button_visible = visible,
