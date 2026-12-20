@@ -166,6 +166,11 @@ disabled by default and can be toggled with `gl`.
 | `<leader>S…` | Spelling controls |
 | `<leader>W…` | Whitespace, wrapping, tabline, and blame controls |
 
+Markdown and commit-message buffers enable spell checking only while inserting
+and clear it on `InsertLeave`, so rendered prose is free of undercurls while
+reading. `<leader>So` / `<leader>Sx` still switch it on or off permanently for
+the current window.
+
 ## Completion
 
 - `<Tab>` accepts a Copilot suggestion when available.

@@ -81,10 +81,16 @@ map('n', '<leader>ln', '<cmd>BufferLineCycleNext<CR>', { desc = 'Next Buffer' })
 -- Spelling.
 map('n', '<leader>So', function()
   vim.o.spell = true
+  vim.opt_local.spell = true
+  vim.b.custom_spell_insert_only = false
   vim.o.spelloptions = 'camel'
   vim.api.nvim_set_hl(0, 'SpellBad', { undercurl = true, bg = '#552222', ctermbg = 224, sp = '#c36969' })
 end, { desc = 'Enable Spelling' })
-map('n', '<leader>Sx', '<cmd>set nospell<CR>', { desc = 'Disable Spelling' })
+map('n', '<leader>Sx', function()
+  vim.o.spell = false
+  vim.opt_local.spell = false
+  vim.b.custom_spell_insert_only = false
+end, { desc = 'Disable Spelling' })
 map('n', '<leader>Ss', 'z=', { desc = 'Spelling Suggestions' })
 map('n', '<leader>Sa', 'zg', { desc = 'Add Word to Dictionary' })
 
