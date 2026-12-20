@@ -72,6 +72,7 @@ map('n', '<leader>do', '<cmd>DiffviewOpen origin/HEAD...HEAD<CR>', { desc = 'Dif
 map('n', '<leader>dp', '<cmd>DiffviewOpen --ignore-space-change origin/HEAD...HEAD<CR>', { desc = 'Diff Against origin/HEAD (Ignore Space)' })
 map('n', '<leader>dc', '<cmd>DiffviewClose<CR>', { desc = 'Close Diffview' })
 map('n', '<leader>D', '<cmd>DiffviewOpen<CR>', { desc = 'Open Diffview' })
+map('n', '<leader>dB', '<cmd>DiffBandit git<CR>', { desc = 'Open DiffBandit Git Changes' })
 map('n', '<leader>lc', '<cmd>BufOnly<CR>', { desc = 'Close All Other Buffers' })
 map('n', '<leader>lp', '<cmd>BufferLineCyclePrev<CR>', { desc = 'Previous Buffer' })
 map('n', '<leader>ln', '<cmd>BufferLineCycleNext<CR>', { desc = 'Next Buffer' })
