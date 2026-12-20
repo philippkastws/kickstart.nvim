@@ -14,7 +14,7 @@ APIs, Everforest, and a set of long-standing personal keybindings.
   Mason, nvim-lspconfig, and nvim-eslint.
 - **Editing:** Conform formatting, Treesitter context and textobjects, Mini.ai,
   Mini.surround, and automatic indentation detection.
-- **UI:** Everforest, Airline, Bufferline, Which-key, Trouble, and Marks.
+- **UI:** Everforest, Airline, Bufferline, Which-key, Trouble, Marks, and in-buffer Markdown rendering.
 - **Sessions:** automatic session creation, saving, and restoration.
 
 ## Requirements
@@ -162,6 +162,7 @@ disabled by default and can be toggled with `gl`.
 | `<C-t>` | Toggle Toggleterm |
 | `<C-m>` | Go to the current Treesitter context |
 | `<F10>` | Inspect highlight groups under the cursor |
+| `<leader>tm` | Toggle rendered Markdown in the current buffer |
 | `<leader>S…` | Spelling controls |
 | `<leader>W…` | Whitespace, wrapping, tabline, and blame controls |
 
@@ -190,7 +191,7 @@ lua/custom/
 ├── autocmds.lua                 Personal autocommands
 └── plugins/
     ├── init.lua                 Ordered plugin-module loading
-    ├── ui.lua                   Everforest, Airline, Bufferline, highlights
+    ├── ui.lua                   Everforest, Airline, Bufferline, highlights, Markdown
     ├── navigation.lua           File managers, FZF, EasyMotion, terminals
     ├── git.lua                  Fugitive, Diffview, DiffBandit, and LazyGit
     ├── tools.lua                Sessions, MiniDiff, Trouble, Marks, ESLint

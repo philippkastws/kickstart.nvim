@@ -9,6 +9,7 @@ vim.pack.add {
   gh 'vim-airline/vim-airline-themes',
   { src = gh 'akinsho/bufferline.nvim', version = 'main' },
   gh 'philippkastws/everforest-nvim',
+  gh 'MeanderingProgrammer/render-markdown.nvim',
 }
 
 require('everforest').setup {
@@ -152,3 +153,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   callback = apply_highlights,
 })
 apply_highlights()
+
+-- Render Markdown in-buffer (headings, code blocks, tables, checkboxes, ...).
+-- Toggle per buffer with <leader>tm; see :RenderMarkdown help.
+require('render-markdown').setup {}
