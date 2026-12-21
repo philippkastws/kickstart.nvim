@@ -6,14 +6,8 @@ vim.pack.add {
   gh 'tpope/vim-fugitive',
   gh 'tpope/vim-rhubarb',
   gh 'sindrets/diffview.nvim',
-  gh 'CoreyKaylor/diffbandit.nvim',
   gh 'kdheepak/lazygit.nvim',
 }
-
--- Side-by-side diff viewer with connector gutters. Commands: :DiffBandit
--- (see :DiffBandit help); the optional native core is not installed, so it
--- runs on the pure-Lua fallback.
-require('diffbandit').setup {}
 
 require('diffview').setup {
   enhanced_diff_hl = false,

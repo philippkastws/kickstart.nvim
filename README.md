@@ -8,7 +8,7 @@ APIs, Everforest, and a set of long-standing personal keybindings.
 
 - **Navigation:** Telescope, live-grep-args, NvimTree, Yazi, Ranger, EasyMotion,
   AnyJump, and visual-multi.
-- **Git:** Fugitive, Rhubarb, GitSigns, Diffview, DiffBandit, LazyGit, and MiniDiff.
+- **Git:** Fugitive, Rhubarb, GitSigns, Diffview, LazyGit, and MiniDiff.
 - **Completion:** nvim-cmp, native Neovim snippets, Copilot, and CopilotChat.
 - **Language support:** TypeScript, CSS, Lua, and ESLint through native LSP,
   Mason, nvim-lspconfig, and nvim-eslint.
@@ -123,7 +123,6 @@ prefix groups. The main mappings are listed here; `lua/custom/keymaps.lua`,
 | `<leader>do` | Diff against `origin/HEAD...HEAD` |
 | `<leader>dp` | Diff against `origin/HEAD...HEAD`, ignoring space changes |
 | `<leader>D` | Open Diffview |
-| `<leader>dB` | Open DiffBandit Git changes |
 | `<leader>dc` | Close Diffview |
 | `<leader>db` | Close all other buffers |
 | `<leader>Wb` | Toggle current-line Git blame |
@@ -198,7 +197,7 @@ lua/custom/
     ├── init.lua                 Ordered plugin-module loading
     ├── ui.lua                   Everforest, Airline, Bufferline, highlights, Markdown
     ├── navigation.lua           File managers, FZF, EasyMotion, terminals
-    ├── git.lua                  Fugitive, Diffview, DiffBandit, and LazyGit
+    ├── git.lua                  Fugitive, Diffview, and LazyGit
     ├── tools.lua                Sessions, MiniDiff, Trouble, Marks, ESLint
     └── treesitter.lua           Treesitter context and textobjects
 spell/en.utf-8.add              Personal spelling additions
